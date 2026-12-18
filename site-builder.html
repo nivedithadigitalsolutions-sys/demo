@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+:root{--green:#1f3d2b;--gold:#a8924f;--cream:#f0ede4;--light:#faf8f3;--text:#2b2b2b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--light)}
+h1,h2,h3,h4,.logo{font-family:'Playfair Display',serif;font-weight:500}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit}
+.hide{display:none!important}
+img:not([src]){display:none}
+[hidden]{display:none!important}
+.bar{background:var(--green);color:#fff;font-size:11px;letter-spacing:.12em;text-align:center;padding:9px 12px;text-transform:uppercase}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:var(--light);border-bottom:1px solid #e8e4d8;position:sticky;top:0;z-index:10}
+.logo{font-size:26px;letter-spacing:.12em;color:var(--green)}
+.logo small{display:block;font-family:'Inter';font-size:8px;letter-spacing:.25em;color:var(--gold)}
+nav{display:flex;gap:22px;font-size:14px}
+.icons button{background:none;border:0;font-size:22px;cursor:pointer;padding:4px 6px}
+#cartCount{background:var(--gold);color:#fff;border-radius:50%;font-size:11px;padding:1px 6px;vertical-align:top}
+@media(max-width:760px){nav{display:none}}
+.hero{background:var(--cream);padding:60px 5%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.1;color:var(--green)}
+.hero h1 em{color:var(--gold)}
+.hero p{margin:22px 0 28px;line-height:1.8;color:#555;max-width:440px}
+.btn{display:inline-block;padding:15px 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border:1px solid var(--green);cursor:pointer;background:transparent;color:var(--green);margin:0 8px 8px 0}
+.btn.fill{background:var(--green);color:#fff}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff}
+.slot{position:relative;overflow:hidden;background:linear-gradient(160deg,#cdb27a,#7a5a2e)}
+.slot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .slot img{transform:scale(1.06)}
+.hero-img{aspect-ratio:3/4;max-width:400px;width:100%;margin:auto;border-radius:200px 200px 4px 4px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;padding:28px 5%;background:#fff;font-size:13px}
+.strip b{display:block;color:var(--green)}.strip span{color:#888;font-size:12px}
+.promo{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,var(--green),#2f5a40);color:#fff;padding:34px 5%}
+.promo h3{font-size:clamp(22px,4vw,30px)}.promo p{opacity:.85;margin-top:6px;font-size:14px}
+.promo .eyebrow{color:#e5d6a0}
+.promo .btn{background:#fff;color:var(--green);border-color:#fff;margin:0}
+.cd{display:flex;gap:8px}
+.cd div{background:rgba(255,255,255,.14);border-radius:8px;padding:8px 10px;text-align:center;min-width:54px}
+.cd b{display:block;font-size:20px}.cd small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+section{padding:60px 5%}
+section h2{font-size:clamp(28px,5vw,38px);color:var(--green);margin-bottom:26px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.cat{height:340px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.cat img{position:absolute;inset:0;z-index:0}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.65));pointer-events:none}
+.cat>*{position:relative;z-index:2}.cat img{z-index:0}
+.cat h3{font-size:34px}.cat small{letter-spacing:.15em;font-size:10px}
+.tabs{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.tab{padding:11px 22px;border:1px solid #d8d4c6;background:transparent;cursor:pointer;font-size:15px}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+.card{background:#fff;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 10px 30px rgba(0,0,0,.1);transform:translateY(-3px)}
+.card .slot{aspect-ratio:1;background:#ebe7da}
+.tag{position:absolute;top:12px;left:12px;background:#fff;font-size:10px;padding:4px 8px;color:var(--gold);z-index:2}
+.heart{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:17px;cursor:pointer;color:#c0392b}
+.info{padding:16px}
+.pcat{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#999;margin-bottom:4px}
+.card h4{font-size:18px;color:var(--green)}
+.desc{font-size:13px;color:#777;line-height:1.5;margin:6px 0}
+.pr{margin:6px 0 12px}
+.price{color:var(--gold);font-weight:600}
+.old{color:#aaa;font-size:13px;margin-left:6px;text-decoration:line-through}
+.old:empty{display:none}
+.editing .old:empty{display:inline}
+.editing .old:empty:before{content:'old price';color:#bbb}
+.add{width:100%;background:var(--green);color:#fff;border:0;padding:13px;letter-spacing:.14em;font-size:12px;cursor:pointer}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.t{background:var(--light);padding:24px;border-radius:6px}
+.stars{color:#e0a800;letter-spacing:3px;margin-bottom:10px}
+.t p{line-height:1.6;color:#555;margin-bottom:14px;font-size:14px}
+.t small{display:block;color:#999;margin-top:2px}
+.faq{max-width:760px;margin:auto}
+.faq-item{border-bottom:1px solid #e3dfd2}
+.faq-item .q{padding:18px 30px 18px 0;cursor:pointer;font-weight:500;position:relative}
+.faq-item .q:after{content:'+';position:absolute;right:4px;top:14px;font-size:22px;color:var(--gold)}
+.faq-item.open .q:after{content:'−'}
+.faq-item .a{display:none;padding:0 0 18px;color:#666;line-height:1.7;font-size:14px}
+.faq-item.open .a,.editing .faq-item .a{display:block}
+.cwrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:auto}
+@media(max-width:760px){.cwrap{grid-template-columns:1fr}}
+.cwrap p{color:#666;line-height:1.7;margin-bottom:18px}
+.cinfo div{margin:8px 0;color:#444}
+#enq{display:flex;flex-direction:column;gap:12px}
+#enq input,#enq textarea,.drawer input{padding:14px;border:1px solid #d8d4c6;background:#fff;font-size:15px;width:100%;border-radius:0}
+#enq textarea{min-height:110px}
+footer{background:var(--green);color:#dcd8c8;text-align:center;padding:36px 5%;font-size:13px}
+.reveal{transition:opacity .7s,transform .7s}
+.js .reveal{opacity:0;transform:translateY(24px)}
+.js .reveal.in,.js .editing .reveal{opacity:1;transform:none}
+/* floating buttons */
+.floats{position:fixed;right:14px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:90}
+body.has-bar .floats{bottom:84px}
+.fbtn{width:54px;height:54px;border-radius:50%;border:0;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff}
+.fbtn.wa{background:#25d366}.fbtn.bot{background:var(--green)}
+/* chatbot */
+.bot{position:fixed;right:10px;bottom:10px;width:min(370px,calc(100vw - 20px));height:min(72vh,500px);background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);z-index:95;display:none;flex-direction:column;overflow:hidden}
+body.has-bar .bot{bottom:76px}
+.bot.open{display:flex}
+.bh{background:var(--green);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.bh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f6f4ee}
+.m{max-width:85%;padding:10px 13px;border-radius:12px;font-size:14px;line-height:1.5}
+.m.b{background:#fff;align-self:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.m.u{background:var(--green);color:#fff;align-self:flex-end}
+.m a{color:#128c7e;font-weight:600;text-decoration:underline}
+.m hr{border:0;border-top:1px solid #eee;margin:10px 0}
+.mini{margin-top:6px;background:var(--green);color:#fff;border:0;padding:7px 12px;border-radius:14px;font-size:12px;cursor:pointer}
+#chips{display:flex;gap:6px;padding:8px 10px;overflow-x:auto;background:#f6f4ee}
+#chips button{white-space:nowrap;border:1px solid #d8d4c6;background:#fff;border-radius:16px;padding:7px 12px;font-size:12px;cursor:pointer}
+#botForm{display:flex;border-top:1px solid #eee}
+#botForm input{flex:1;border:0;padding:14px;font-size:15px;outline:none}
+#botForm button{border:0;background:none;padding:0 16px;font-size:20px;color:var(--green);cursor:pointer}
+/* cart drawer */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:140;display:none}
+#ov.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(390px,100vw);background:#fff;z-index:150;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #eee;font-size:18px}
+.dh button{background:none;border:0;font-size:22px;cursor:pointer}
+#dFree{padding:12px 16px;font-size:13px;background:#f6f4ee}
+.bw{height:6px;background:#ddd;border-radius:3px;margin-top:6px;overflow:hidden}
+.bw i{display:block;height:100%;background:#25d366}
+#dItems{flex:1;overflow:auto;padding:8px 16px}
+.ci{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:16px}
+.empty{padding:40px 0;text-align:center;color:#999}
+.df{padding:14px 16px;border-top:1px solid #eee;display:flex;flex-direction:column;gap:10px}
+.tot{display:flex;justify-content:space-between;font-size:18px}
+.df .btn{width:100%;margin:0;text-align:center}
+/* editor only */
+.edit-only{display:none}
+.editing .edit-only{display:inline-block}
+.upl,.del{position:absolute;z-index:6;border:0;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;background:#fff;color:#222;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.upl{bottom:10px;right:10px}.del{top:10px;right:52px}
+.editing [data-edit]{outline:1px dashed rgba(168,146,79,.8);outline-offset:2px;min-width:20px}
+.editing [data-edit]:focus{outline:2px solid #1a73e8}
+#addProd{margin-top:22px}
+#tb{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;display:flex;gap:8px;padding:10px;z-index:160;justify-content:center;flex-wrap:wrap}
+#tb button{background:#2a2a2a;color:#fff;border:0;border-radius:8px;padding:11px 13px;font-size:14px;cursor:pointer}
+#tb button.on{background:#1a73e8}
+#tb .pri{background:#2e8b57}
+#theme{position:fixed;bottom:66px;left:10px;right:10px;max-height:68vh;overflow:auto;background:#fff;border-radius:12px;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.35);z-index:170;display:none;font-size:14px;color:#222}
+#theme label{display:block;margin:12px 0 0;font-size:13px;color:#555}
+#theme input{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:15px}
+#theme input[type=color]{height:42px;padding:2px}
+#theme small{display:block;color:#888;margin-top:3px;font-size:11px}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:300;display:none;max-width:90%;text-align:center}
+body.has-bar{padding-bottom:76px}
+</style>
+</head>
+<body class="has-bar">
+
+<div id="site">
+  <div id="cfg" hidden data-wa="" data-email="" data-fs="" data-free="999" data-end=""></div>
+
+  <div class="bar" data-edit>Pure ingredients. Honest goodness. | Free delivery above ₹999</div>
+  <header>
+    <div class="logo"><span data-edit>HERBA</span><small data-edit>NATURE'S FINEST PANTRY</small></div>
+    <nav><a href="#top">Home</a><a href="#shop">Shop</a><a href="#story">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+    <div class="icons"><button id="cartBtn" aria-label="Cart">🛍<sup id="cartCount">0</sup></button></div>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <div class="eyebrow" data-edit>✦ The art of eating well</div>
+      <h1 data-edit>Nature's finest.<br><em>Delivered fresh.</em></h1>
+      <p class="multi" data-edit>Discover handpicked spices and premium dry fruits, bringing authentic flavour and natural goodness to your pantry.</p>
+      <a class="btn fill" href="#shop">Explore Collection →</a>
+      <a class="btn wa" href="#" data-wa-link>💬 Order on WhatsApp</a>
+    </div>
+    <div class="slot hero-img"><img alt=""></div>
+  </div>
+
+  <div class="strip">
+    <div><b data-edit>Free Shipping</b><span data-edit>Above ₹999</span></div>
+    <div><b data-edit>Quality Assured</b><span data-edit>Carefully selected</span></div>
+    <div><b data-edit>Natural Goodness</b><span data-edit>For everyday living</span></div>
+    <div><b data-edit>Made with Care</b><span data-edit>From our pantry to yours</span></div>
+  </div>
+
+  <div class="promo reveal">
+    <div><div class="eyebrow" data-edit>Limited time offer</div><h3 data-edit>Flat 10% off your first order</h3><p data-edit>Mention code FRESH10 when you order on WhatsApp.</p></div>
+    <div class="cd" id="cdBox"></div>
+    <a class="btn" href="#" data-wa-link>Claim offer</a>
+  </div>
+
+  <section class="reveal">
+    <div class="eyebrow" data-edit>Explore our pantry</div>
+    <h2 data-edit>Shop by category</h2>
+    <div class="cats">
+      <div class="slot cat"><img alt=""><small data-edit>01 / THE FLAVOUR COLLECTION</small><h3 data-edit>Authentic Spices</h3></div>
+      <div class="slot cat"><img alt=""><small data-edit>02 / NATURE'S TREASURES</small><h3 data-edit>Premium Dry Fruits</h3></div>
+    </div>
+  </section>
+
+  <section id="shop" style="background:var(--cream)">
+    <div class="eyebrow" data-edit>Handpicked for you</div>
+    <h2 data-edit>Our best sellers</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="story" class="reveal" style="background:#fff">
+    <div class="eyebrow" data-edit>Happy customers</div>
+    <h2 data-edit>Loved by families</h2>
+    <div class="tgrid">
+      <div class="t"><div class="stars" data-edit>★★★★★</div><p class="multi" data-edit>"The freshest almonds I have ever bought online. Packaging was perfect and delivery was quick."</p><b data-edit>Priya S.</b><small data-edit>Mumbai</small></div>
+      <div class="t"><div class="stars" data-edit>★★★★★</div><p class="multi" data-edit>"The turmeric has such a strong aroma. My whole kitchen smells amazing. Ordering again!"</p><b data-edit>Rahul M.</b><small data-edit>Pune</small></div>
+      <div class="t"><div class="stars" data-edit>★★★★★</div><p class="multi" data-edit>"Ordering on WhatsApp was so easy. Great quality at a fair price."</p><b data-edit>Anita K.</b><small data-edit>Delhi</small></div>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal">
+    <div class="eyebrow" data-edit>Good to know</div>
+    <h2 data-edit>Frequently asked questions</h2>
+    <div class="faq">
+      <div class="faq-item"><div class="q" data-edit>Do you offer free delivery?</div><div class="a multi" data-edit>Yes! Delivery is free on orders above ₹999. Below that, a small shipping fee applies.</div></div>
+      <div class="faq-item"><div class="q" data-edit>How long does delivery take?</div><div class="a multi" data-edit>Most orders arrive within 3 to 5 working days, depending on your location.</div></div>
+      <div class="faq-item"><div class="q" data-edit>Are your products fresh and natural?</div><div class="a multi" data-edit>Yes. Everything is carefully selected, stored well and packed fresh when you order.</div></div>
+      <div class="faq-item"><div class="q" data-edit>How do I pay?</div><div class="a multi" data-edit>You can pay by UPI, bank transfer or cash on delivery. We will confirm the details on WhatsApp.</div></div>
+      <div class="faq-item"><div class="q" data-edit>Can I return a product?</div><div class="a multi" data-edit>If something is not right, message us within 48 hours of delivery and we will make it right.</div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal" style="background:var(--cream)">
+    <div class="cwrap">
+      <div>
+        <div class="eyebrow" data-edit>Say hello</div>
+        <h2 data-edit>Get in touch</h2>
+        <p class="multi" data-edit>Have a question or a bulk order? Send us a message and we will reply quickly.</p>
+        <div class="cinfo"><div data-edit>📞 +91 98765 43210</div><div data-edit>✉️ hello@yourbrand.com</div><div data-edit>📍 Your city, India</div></div>
+      </div>
+      <form id="enq">
+        <input name="name" placeholder="Your name" required>
+        <input name="phone" placeholder="Phone / WhatsApp number" required>
+        <textarea name="msg" placeholder="What are you looking for?"></textarea>
+        <button class="btn fill" style="margin:0">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer data-edit>© 2026 Your Brand. All rights reserved.</footer>
+
+  <div class="floats">
+    <a class="fbtn wa" href="#" data-wa-link aria-label="WhatsApp">💬</a>
+    <button class="fbtn bot" id="botBtn" aria-label="Chat assistant">🤖</button>
+  </div>
+
+  <div class="bot" id="bot">
+    <div class="bh"><b id="botTitle">Ask us</b><button id="botX">✕</button></div>
+    <div id="msgs"></div>
+    <div id="chips"></div>
+    <form id="botForm"><input id="botIn" placeholder="Type your question…" autocomplete="off"><button>➤</button></form>
+  </div>
+
+  <div id="ov"></div>
+  <div class="drawer" id="drawer">
+    <div class="dh"><b>Your cart</b><button id="dClose">✕</button></div>
+    <div id="dFree"></div>
+    <div id="dItems"></div>
+    <div class="df">
+      <input id="oName" placeholder="Your name (optional)">
+      <input id="oAddr" placeholder="Delivery address / pincode (optional)">
+      <div class="tot"><span>Total</span><b id="dTot">₹0</b></div>
+      <button class="btn wa" id="dOrder">💬 Order on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div id="theme">
+  <b>Settings</b>
+  <label>Main colour <input type="color" id="c1" value="#1f3d2b"></label>
+  <label>Accent colour <input type="color" id="c2" value="#a8924f"></label>
+  <label>WhatsApp number (with country code)<input id="sWa" inputmode="numeric" placeholder="919876543210"><small>Orders, enquiries and the chat button go here.</small></label>
+  <label>Business email (optional)<input id="sEmail" type="email" placeholder="hello@brand.com"></label>
+  <label>Form endpoint (optional)<input id="sFs" placeholder="https://formspree.io/f/xxxx"><small>Create a free form at formspree.io to receive enquiries by email.</small></label>
+  <label>Free delivery above (amount)<input id="sFree" inputmode="numeric" placeholder="999"></label>
+  <label>Offer ends on<input id="sEnd" type="datetime-local"><small>Clear it to hide the countdown.</small></label>
+</div>
+<div id="tb">
+  <button id="bEdit" class="on">✏️ Editing</button>
+  <button id="bTheme">⚙️ Settings</button>
+  <button id="bDl">⬇ Download</button>
+  <button id="bShare" class="pri">📤 Share</button>
+  <button id="bReset">↺</button>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<!-- Shared logic: runs in the editor AND in the exported client site -->
+<script id="shared">
+document.documentElement.classList.add('js');
+var cur='All',CART=[];
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function cfg(k){var c=$('#cfg');return c?(c.getAttribute('data-'+k)||''):''}
+function toast(m){var t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(function(){t.style.display='none'},2200)}
+function brand(){var b=$('.logo [data-edit]');return b?b.textContent.trim():'our shop'}
+function openWA(text){var n=cfg('wa').replace(/\D/g,'');if(!n){toast('WhatsApp number is not set yet');return}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank')}
+function pnum(t){return parseFloat((t||'').replace(/[^0-9.]/g,''))||0}
+function sym(t){var m=(t||'').match(/^[^\d]*/);return m?m[0].trim():''}
+
+/* tabs */
+function applyFilter(){$$('.card').forEach(function(c){var p=$('.pcat',c);var v=p?p.textContent.trim():'';c.classList.toggle('hide',cur!=='All'&&v!==cur)})}
+function buildTabs(){
+  var t=$('#tabs');if(!t)return;var cats=['All'];
+  $$('.card .pcat').forEach(function(e){var v=e.textContent.trim();if(v&&cats.indexOf(v)<0)cats.push(v)});
+  if(cats.indexOf(cur)<0)cur='All';
+  t.innerHTML=cats.map(function(c){return '<button class="tab'+(c===cur?' active':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+  applyFilter();
+}
+
+/* products + cart */
+function products(){return $$('.card').map(function(c,i){return{i:i,name:$('h4',c).textContent.trim(),price:$('.price',c).textContent.trim(),desc:$('.desc',c).textContent.trim(),cat:$('.pcat',c).textContent.trim()}})}
+function addItem(name,price){
+  var it=CART.filter(function(x){return x.name===name})[0];
+  if(it)it.qty++;else CART.push({name:name,price:pnum(price),sym:sym(price)||'₹',qty:1});
+  renderCart();toast('Added to cart: '+name);
+}
+function renderCart(){
+  var n=0,tot=0,s='₹';
+  CART.forEach(function(x){n+=x.qty;tot+=x.price*x.qty;s=x.sym});
+  var cc=$('#cartCount');if(cc)cc.textContent=n;
+  var box=$('#dItems');if(!box)return;
+  box.innerHTML=CART.length?CART.map(function(x,i){return '<div class="ci"><div><b>'+esc(x.name)+'</b><br><small>'+esc(x.sym)+x.price+' each</small></div><div class="qty"><button data-q="-" data-i="'+i+'">−</button><span>'+x.qty+'</span><button data-q="+" data-i="'+i+'">+</button></div></div>'}).join(''):'<p class="empty">Your cart is empty 🛒</p>';
+  $('#dTot').textContent=s+Math.round(tot*100)/100;
+  var fr=+cfg('free')||0,f=$('#dFree');
+  if(f){
+    if(!fr||!CART.length)f.innerHTML=fr?'🚚 Free delivery above '+s+fr:'';
+    else if(tot>=fr)f.innerHTML='🎉 You have unlocked <b>free delivery</b>!<div class="bw"><i style="width:100%"></i></div>';
+    else f.innerHTML='Add <b>'+s+Math.ceil(fr-tot)+'</b> more for free delivery<div class="bw"><i style="width:'+Math.round(tot/fr*100)+'%"></i></div>';
+  }
+}
+function openCart(){$('#drawer').classList.add('open');$('#ov').classList.add('open')}
+function closeCart(){$('#drawer').classList.remove('open');$('#ov').classList.remove('open')}
+
+/* countdown */
+function tickCd(){
+  var box=$('#cdBox');if(!box)return;
+  var end=Date.parse(cfg('end'));
+  if(!end){box.innerHTML='';return}
+  var d=end-Date.now();
+  if(d<=0){box.innerHTML='<b>Offer ended</b>';return}
+  var s=Math.floor(d/1000);
+  var u=[['Days',Math.floor(s/86400)],['Hrs',Math.floor(s%86400/3600)],['Min',Math.floor(s%3600/60)],['Sec',s%60]];
+  box.innerHTML=u.map(function(x){return '<div><b>'+String(x[1]).padStart(2,'0')+'</b><small>'+x[0]+'</small></div>'}).join('');
+}
+
+/* chatbot (rule-based assistant that reads your products and FAQ) */
+function botSay(html,who){var m=$('#msgs');var d=document.createElement('div');d.className='m '+who;d.innerHTML=html;m.appendChild(d);m.scrollTop=m.scrollHeight}
+function setupBot(){
+  var t=$('#botTitle');if(t)t.textContent='🤖 Ask '+brand()+' AI';
+  var ch=$('#chips');
+  if(ch)ch.innerHTML=['🔥 Best sellers','🚚 Delivery','💳 Payment','🛒 My cart','💬 Talk to a person'].map(function(c){return '<button data-chip="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+}
+function openBot(){
+  $('#bot').classList.add('open');
+  if(!$('#msgs').children.length)botSay('Hi! 👋 I am the '+esc(brand())+' assistant. Ask me about our products, delivery or how to order.','b');
+}
+function prodCard(p){return '<b>'+esc(p.name)+'</b> · '+esc(p.price)+'<br><small>'+esc(p.desc)+'</small><br><button class="mini" data-addi="'+p.i+'">+ Add to cart</button>'}
+function answer(q){
+  var t=q.toLowerCase(),P=products();
+  var words=t.split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
+  if(/^(hi|hello|hey|namaste|hola)\b/.test(t))return 'Hello! 😊 How can I help you today?';
+  if(/best ?sell|popular|recommend|suggest|top pick|favou?rite/.test(t))return P.length?'Our top picks:<br><br>'+P.slice(0,3).map(prodCard).join('<hr>'):'Our products are coming soon!';
+  if(/cart|checkout|my order/.test(t)){openCart();return 'Opening your cart. Tap <b>Order on WhatsApp</b> when you are ready. 🛒'}
+  if(/talk|human|person|whatsapp|call|contact|phone|agent|owner/.test(t))return 'Sure! Chat with us directly: <a href="#" data-wa-link>💬 Open WhatsApp</a>';
+  var best=null,bs=0;
+  $$('.faq-item').forEach(function(f){
+    var qq=$('.q',f).textContent.toLowerCase(),aa=$('.a',f).textContent.toLowerCase(),s=0;
+    words.forEach(function(w){if(qq.indexOf(w)>-1)s+=2;else if(aa.indexOf(w)>-1)s+=1});
+    if(s>bs){bs=s;best=f}
+  });
+  if(best&&bs>=2)return esc($('.a',best).textContent.trim());
+  var bp=null,ps=0;
+  P.forEach(function(p){
+    var s=0,txt=(p.name+' '+p.cat).toLowerCase();
+    words.forEach(function(w){if(txt.indexOf(w)>-1||txt.indexOf(w.slice(0,4))>-1)s++});
+    if(s>ps){ps=s;bp=p}
+  });
+  if(bp&&ps>0)return prodCard(bp);
+  if(/price|cost|how much|rate/.test(t)&&P.length)return 'Here are some of our prices:<br><br>'+P.slice(0,4).map(function(p){return '• '+esc(p.name)+': <b>'+esc(p.price)+'</b>'}).join('<br>');
+  return 'I am not sure about that yet 🤔 Try asking about products, delivery or payment, or <a href="#" data-wa-link>chat with us on WhatsApp</a>.';
+}
+function ask(q){botSay(esc(q),'u');setTimeout(function(){botSay(answer(q),'b')},450)}
+
+/* reveal animation */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1}):null;
+function observe(){$$('.reveal').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')})}
+
+/* one click handler for everything */
+document.addEventListener('click',function(e){
+  var x=e.target,el;
+  if((el=x.closest('.tab'))){cur=el.getAttribute('data-c');buildTabs();return}
+  if((el=x.closest('.add'))){var c=el.closest('.card');addItem($('h4',c).textContent.trim(),$('.price',c).textContent.trim());return}
+  if((el=x.closest('.heart'))){el.classList.toggle('on');el.textContent=el.classList.contains('on')?'♥':'♡';return}
+  if(x.closest('#cartBtn')){openCart();return}
+  if(x.closest('#dClose')||x.id==='ov'){closeCart();return}
+  if((el=x.closest('[data-q]'))){var it=CART[+el.getAttribute('data-i')];if(it){it.qty+=el.getAttribute('data-q')==='+'?1:-1;if(it.qty<1)CART.splice(+el.getAttribute('data-i'),1);renderCart()}return}
+  if(x.closest('#dOrder')){
+    if(!CART.length){toast('Your cart is empty');return}
+    var tot=0,s='₹';CART.forEach(function(i){tot+=i.price*i.qty;s=i.sym});
+    var nm=$('#oName').value.trim(),ad=$('#oAddr').value.trim();
+    openWA('Hi '+brand()+'! I would like to order:\n'+CART.map(function(i){return '• '+i.name+' × '+i.qty+' = '+i.sym+(i.price*i.qty)}).join('\n')+'\nTotal: '+s+tot+(nm?'\nName: '+nm:'')+(ad?'\nAddress: '+ad:''));
+    return;
+  }
+  if((el=x.closest('[data-wa-link]'))){e.preventDefault();openWA('Hi '+brand()+'! I would like to know more about your products.');return}
+  if(x.closest('#botBtn')){openBot();return}
+  if(x.closest('#botX')){$('#bot').classList.remove('open');return}
+  if((el=x.closest('[data-chip]'))){ask(el.getAttribute('data-chip'));return}
+  if((el=x.closest('[data-addi]'))){var p=products()[+el.getAttribute('data-addi')];if(p)addItem(p.name,p.price);return}
+  if((el=x.closest('.faq-item .q'))){if(!document.body.classList.contains('editing'))el.parentNode.classList.toggle('open');return}
+});
+document.addEventListener('submit',function(e){
+  var f=e.target;
+  if(f.id==='botForm'){e.preventDefault();var i=$('#botIn'),v=i.value.trim();if(v){i.value='';ask(v)}return}
+  if(f.id==='enq'){
+    e.preventDefault();
+    var d={name:f.name.value,phone:f.phone.value,message:f.msg.value};
+    var txt='Hi '+brand()+'! New enquiry\nName: '+d.name+'\nPhone: '+d.phone+'\nMessage: '+d.message;
+    if(cfg('fs')){
+      fetch(cfg('fs'),{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
+        .then(function(r){if(r.ok){f.reset();toast('Thank you! We will contact you soon 🙏')}else throw 0})
+        .catch(function(){toast('Could not send. Please try WhatsApp.')});
+    }else if(cfg('wa')){openWA(txt);f.reset()}
+    else if(cfg('email')){location.href='mailto:'+cfg('email')+'?subject='+encodeURIComponent('Enquiry from '+d.name)+'&body='+encodeURIComponent(txt)}
+    else toast('Contact details are not set up yet');
+  }
+});
+
+function initSite(){buildTabs();renderCart();setupBot();observe();tickCd()}
+setInterval(tickCd,1000);
+initSite();
+</script>
+
+<!-- Editor logic: NOT included in the exported site -->
+<script>
+var KEY='site_builder_v2',TKEY='site_builder_theme_v2',site=document.getElementById('site'),grid=document.getElementById('grid');
+var editing=false,targetSlot=null,timer;
+
+function card(o){
+  return '<div class="card reveal"><div class="slot"><span class="tag" data-edit>'+o.tag+'</span><button class="heart">♡</button><img alt=""></div>'+
+  '<div class="info"><div class="pcat" data-edit>'+o.cat+'</div><h4 data-edit>'+o.name+'</h4>'+
+  '<p class="desc multi" data-edit>'+o.desc+'</p><div class="pr"><span class="price" data-edit>'+o.price+'</span><s class="old" data-edit>'+(o.old||'')+'</s></div>'+
+  '<button class="add">+ ADD TO CART</button></div></div>';
+}
+function cleanHTML(){
+  var c=site.cloneNode(true);
+  c.querySelectorAll('.edit-only').forEach(function(e){e.remove()});
+  c.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
+  c.querySelectorAll('.hide').forEach(function(e){e.classList.remove('hide')});
+  c.querySelectorAll('.open').forEach(function(e){e.classList.remove('open')});
+  c.querySelectorAll('.in').forEach(function(e){e.classList.remove('in')});
+  c.querySelectorAll('.heart').forEach(function(h){h.classList.remove('on');h.textContent='♡'});
+  ['#tabs','#dItems','#dFree','#msgs','#chips','#cdBox'].forEach(function(s){var n=c.querySelector(s);if(n)n.innerHTML=''});
+  c.querySelector('#cartCount').textContent='0';
+  c.querySelector('#dTot').textContent='₹0';
+  return c.innerHTML;
+}
+function save(){
+  try{localStorage.setItem(KEY,cleanHTML());toast('Saved ✓')}
+  catch(e){toast('Storage full. Use Download to keep your work')}
+}
+function queueSave(){clearTimeout(timer);timer=setTimeout(save,600)}
+
+function decorate(){
+  site.querySelectorAll('.slot').forEach(function(s){
+    if(!s.querySelector('.upl')){var b=document.createElement('button');b.className='upl edit-only';b.textContent='📷 Photo';s.appendChild(b)}
+  });
+  site.querySelectorAll('.card .slot').forEach(function(s){
+    if(!s.querySelector('.del')){var d=document.createElement('button');d.className='del edit-only';d.textContent='✕';s.appendChild(d)}
+  });
+  if(!document.getElementById('addProd')){
+    var a=document.createElement('button');a.id='addProd';a.className='btn fill edit-only';a.textContent='+ Add product';
+    grid.parentNode.appendChild(a);
+  }
+}
+function setEditing(on){
+  editing=on;
+  document.body.classList.toggle('editing',on);
+  site.querySelectorAll('[data-edit]').forEach(function(e){
+    if(on)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable');
+  });
+  var b=document.getElementById('bEdit');
+  b.textContent=on?'✏️ Editing':'👁 Preview';b.classList.toggle('on',on);
+  if(on){cur='All'}
+  initSite();
+}
+function applyTheme(c1,c2){
+  document.documentElement.style.setProperty('--green',c1);
+  document.documentElement.style.setProperty('--gold',c2);
+  document.getElementById('c1').value=c1;document.getElementById('c2').value=c2;
+}
+function localInput(iso){
+  if(!iso)return '';var d=new Date(iso);if(isNaN(d))return '';
+  var p=function(n){return String(n).padStart(2,'0')};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());
+}
+function syncSettings(){
+  var c=document.getElementById('cfg');
+  document.getElementById('sWa').value=c.dataset.wa||'';
+  document.getElementById('sEmail').value=c.dataset.email||'';
+  document.getElementById('sFs').value=c.dataset.fs||'';
+  document.getElementById('sFree').value=c.dataset.free||'';
+  document.getElementById('sEnd').value=localInput(c.dataset.end);
+}
+
+// ---- load ----
+(function(){
+  var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+  if(s){site.innerHTML=s}
+  else{
+    document.getElementById('grid').innerHTML=
+      card({tag:'Bestseller',cat:'Dry Fruits',name:'California Almonds',desc:'Crunchy, fresh and rich in goodness.',price:'₹649',old:'₹799'})+
+      card({tag:'Popular',cat:'Dry Fruits',name:'Royal Cashews',desc:'Creamy whole cashews, handpicked.',price:'₹799',old:''})+
+      card({tag:'Natural',cat:'Spices',name:'Turmeric Powder',desc:'Bright, earthy and pure.',price:'₹249',old:''});
+    document.getElementById('cfg').dataset.end=new Date(Date.now()+3*864e5).toISOString();
+  }
+  grid=document.getElementById('grid');
+  try{var t=JSON.parse(localStorage.getItem(TKEY)||'null');if(t)applyTheme(t.c1,t.c2)}catch(e){}
+  decorate();syncSettings();setEditing(true);
+})();
+
+// ---- events ----
+site.addEventListener('input',function(e){
+  if(!e.target.closest('[data-edit]'))return;
+  queueSave();
+  if(e.target.closest('.pcat'))buildTabs();
+});
+site.addEventListener('click',function(e){
+  if(editing&&e.target.closest('a'))e.preventDefault();
+  var u=e.target.closest('.upl');
+  if(u){targetSlot=u.closest('.slot');document.getElementById('file').click();return}
+  var d=e.target.closest('.del');
+  if(d){if(confirm('Delete this product?')){d.closest('.card').remove();buildTabs();save()}return}
+  if(e.target.id==='addProd'){
+    grid.insertAdjacentHTML('beforeend',card({tag:'New',cat:'Spices',name:'New product',desc:'Short description here.',price:'₹0',old:''}));
+    decorate();setEditing(true);save();
+    grid.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+});
+document.addEventListener('keydown',function(e){
+  var el=e.target.closest&&e.target.closest('[data-edit]');
+  if(el&&e.key==='Enter'&&!el.classList.contains('multi')&&el.tagName!=='H1'){e.preventDefault();el.blur()}
+});
+document.addEventListener('paste',function(e){
+  if(e.target.closest&&e.target.closest('[data-edit]')){
+    e.preventDefault();
+    document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'));
+  }
+});
+
+document.getElementById('file').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f||!targetSlot)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var s=Math.min(1,1000/Math.max(im.width,im.height));
+      var c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      targetSlot.querySelector('img').src=c.toDataURL('image/jpeg',.75);
+      save();
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);e.target.value='';
+});
+
+document.getElementById('bEdit').onclick=function(){setEditing(!editing)};
+document.getElementById('bTheme').onclick=function(){var t=document.getElementById('theme');t.style.display=t.style.display==='block'?'none':'block'};
+function themeChange(){
+  var a=document.getElementById('c1').value,b=document.getElementById('c2').value;
+  applyTheme(a,b);try{localStorage.setItem(TKEY,JSON.stringify({c1:a,c2:b}))}catch(e){}
+}
+document.getElementById('c1').oninput=themeChange;
+document.getElementById('c2').oninput=themeChange;
+[['sWa','wa',function(v){return v.replace(/\D/g,'')}],['sEmail','email',function(v){return v.trim()}],['sFs','fs',function(v){return v.trim()}],['sFree','free',function(v){return v.replace(/\D/g,'')}],['sEnd','end',function(v){return v?new Date(v).toISOString():''}]].forEach(function(a){
+  document.getElementById(a[0]).oninput=function(){
+    document.getElementById('cfg').dataset[a[1]]=a[2](this.value);
+    tickCd();renderCart();queueSave();
+  };
+});
+document.getElementById('bReset').onclick=function(){
+  if(confirm('Erase everything and start over?')){try{localStorage.removeItem(KEY);localStorage.removeItem(TKEY)}catch(e){}location.reload()}
+};
+
+// ---- export ----
+function buildPage(){
+  var css=document.getElementById('css').textContent;
+  var shared=document.getElementById('shared').textContent;
+  var title=brand()||'Website';
+  var style=document.documentElement.getAttribute('style')||'';
+  return '<!DOCTYPE html><html lang="en" style="'+style+'"><head><meta charset="UTF-8">'+
+    '<meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(title)+'</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">'+
+    '<style>'+css+'</style></head><body><div id="site">'+cleanHTML()+'</div><script>'+shared+'<\/script></body></html>';
+}
+function fname(){
+  var n=brand().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return (n||'website')+'-preview.html';
+}
+function download(){
+  var b=new Blob([buildPage()],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();
+  document.body.appendChild(a);a.click();a.remove();
+  toast('Downloaded. Send this file to your client');
+}
+document.getElementById('bDl').onclick=download;
+document.getElementById('bShare').onclick=async function(){
+  var file=new File([buildPage()],fname(),{type:'text/html'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Website preview',text:'Here is your website preview. Open the file in your browser.'});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  download();
+  window.open('https://wa.me/?text='+encodeURIComponent('Hi! Here is your website preview. Please open the attached file in your browser.'),'_blank');
+};
+</script>
+</body>
+</html>
